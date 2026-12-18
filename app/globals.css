@@ -359,6 +359,58 @@ img {
   background: linear-gradient(180deg, rgba(var(--hero-rgb), 0.55) 0%, rgba(var(--hero-rgb), 0.75) 100%);
 }
 
+/* Animated coffee beans drifting in the site background */
+.coffee-beans-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.coffee-bean {
+  position: absolute;
+  width: 26px;
+  height: 34px;
+  border-radius: 50% 40% 50% 40%;
+  background: radial-gradient(circle at 35% 30%, #8b5a3c, #3a1f12 70%);
+  box-shadow: inset -3px -4px 6px rgba(0,0,0,0.45), 0 2px 4px rgba(0,0,0,0.35);
+  opacity: 0.35;
+  will-change: transform;
+  animation: bean-drift 22s linear infinite;
+}
+.coffee-bean::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 60%;
+  background: rgba(0,0,0,0.35);
+  border-radius: 2px;
+  transform: translate(-50%, -50%) rotate(20deg);
+}
+.coffee-bean-1  { left: 8%;  top: -10%; animation-delay: 0s;   animation-duration: 26s; transform: scale(0.9); }
+.coffee-bean-2  { left: 18%; top: -20%; animation-delay: 3s;   animation-duration: 24s; transform: scale(1.1); }
+.coffee-bean-3  { left: 30%; top: -15%; animation-delay: 6s;   animation-duration: 28s; transform: scale(0.8); }
+.coffee-bean-4  { left: 42%; top: -25%; animation-delay: 1s;   animation-duration: 23s; transform: scale(1.0); }
+.coffee-bean-5  { left: 55%; top: -12%; animation-delay: 8s;   animation-duration: 27s; transform: scale(0.85); }
+.coffee-bean-6  { left: 67%; top: -18%; animation-delay: 4s;   animation-duration: 25s; transform: scale(1.15); }
+.coffee-bean-7  { left: 78%; top: -22%; animation-delay: 10s;  animation-duration: 29s; transform: scale(0.9); }
+.coffee-bean-8  { left: 88%; top: -14%; animation-delay: 2s;   animation-duration: 22s; transform: scale(1.0); }
+.coffee-bean-9  { left: 12%; top: -30%; animation-delay: 12s;  animation-duration: 30s; transform: scale(0.75); }
+.coffee-bean-10 { left: 25%; top: -28%; animation-delay: 15s;  animation-duration: 26s; transform: scale(1.05); }
+.coffee-bean-11 { left: 50%; top: -32%; animation-delay: 18s;  animation-duration: 24s; transform: scale(0.95); }
+.coffee-bean-12 { left: 72%; top: -26%; animation-delay: 7s;   animation-duration: 27s; transform: scale(0.8); }
+.coffee-bean-13 { left: 85%; top: -35%; animation-delay: 14s;  animation-duration: 28s; transform: scale(1.1); }
+.coffee-bean-14 { left: 95%; top: -20%; animation-delay: 20s;  animation-duration: 23s; transform: scale(0.9); }
+@keyframes bean-drift {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  8%   { opacity: 0.35; }
+  92%  { opacity: 0.35; }
+  100% { transform: translateY(130vh) rotate(360deg); opacity: 0; }
+}
+
 /* Ambient coffee steam in the site background */
 .smoke-bg {
   position: fixed;

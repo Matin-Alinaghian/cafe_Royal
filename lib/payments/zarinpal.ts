@@ -42,7 +42,7 @@ export async function requestZarinpalPayment(input: {
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       cache: "no-store",
       body: JSON.stringify({
-        merchant_id: process.env.ZARINPAL_MERCHANT_ID,
+        merchant_id: process.env.ZARINPAL_MERCHANT_ID ?? "",
         amount: input.amountRial,
         currency: "IRR",
         description: input.description,
@@ -78,7 +78,7 @@ export async function verifyZarinpalPayment(input: {
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       cache: "no-store",
       body: JSON.stringify({
-        merchant_id: process.env.ZARINPAL_MERCHANT_ID,
+        merchant_id: process.env.ZARINPAL_MERCHANT_ID ?? "",
         amount: input.amountRial,
         authority: input.authority,
       }),

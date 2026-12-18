@@ -5,7 +5,7 @@ import { prisma } from "./prisma";
  * never marked as sent. Configure RESEND_API_KEY for real delivery.
  */
 export async function sendEmail(input: { to: string; subject: string; html: string }): Promise<{ sent: boolean; error?: string }> {
-  const key = process.env.RESEND_API_KEY;
+  const key = process.env.RESEND_API_KEY?.trim() || "";
   const from = process.env.EMAIL_FROM || "Royal Coffee <onboarding@resend.dev>";
   if (!key) {
     console.info("[email:not-configured]", input.subject, "→", input.to);
@@ -30,8 +30,8 @@ export async function sendEmail(input: { to: string; subject: string; html: stri
 
 /** SMS delivery through Kavenegar. No key means no SMS is sent (and no fake success). */
 export async function sendSms(receptor: string, message: string): Promise<{ sent: boolean; error?: string }> {
-  const key = process.env.KAVENEGAR_API_KEY;
-  const sender = process.env.KAVENEGAR_SENDER;
+  const key = process.env.KAVENEGAR_API_KEY?.trim() || "";
+  const sender = process.env.KAVENEGAR_SENDER?.trim() || "";
   if (!key) {
     console.info("[sms:not-configured]", receptor, message.slice(0, 80));
     return { sent: false, error: "sms-not-configured" };
@@ -134,7 +134,7 @@ export async function notifyAdmins(input: AdminNotice): Promise<void> {
         link: input.link ?? undefined,
       },
     });
-    const adminPhone = process.env.KAVENEGAR_ADMIN_PHONE;
+    const adminPhone = process.env.KAVENEGAR_ADMIN_PHONE?.trim() || "";
     if (input.sms && adminPhone) {
       await sendSms(adminPhone, `${input.titleFa}\n${input.bodyFa}`);
     }

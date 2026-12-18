@@ -6,8 +6,8 @@ import type { GalleryItem } from "./cms";
  * CMS-managed gallery so the homepage never breaks.
  */
 export async function getGallery(fallback: GalleryItem[]): Promise<GalleryItem[]> {
-  const token = process.env.INSTAGRAM_ACCESS_TOKEN;
-  const userId = process.env.INSTAGRAM_USER_ID;
+  const token = process.env.INSTAGRAM_ACCESS_TOKEN?.trim() || "";
+  const userId = process.env.INSTAGRAM_USER_ID?.trim() || "";
   if (!token || !userId) return fallback;
   try {
     const url = new URL(`https://graph.facebook.com/v21.0/${encodeURIComponent(userId)}/media`);

@@ -4,7 +4,7 @@ import path from "node:path";
 import { ALLOWED_IMAGE_TYPES, MAX_UPLOAD_BYTES } from "./constants";
 
 export function cloudinaryConfigured(): boolean {
-  return Boolean(process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET);
+  return Boolean(process.env.CLOUDINARY_CLOUD_NAME?.trim() && process.env.CLOUDINARY_API_KEY?.trim() && process.env.CLOUDINARY_API_SECRET?.trim());
 }
 
 /**
@@ -25,16 +25,16 @@ export async function uploadImage(file: File): Promise<{ url: string; provider: 
   if (cloudinaryConfigured()) {
     const timestamp = Math.floor(Date.now() / 1000);
     const folder = process.env.CLOUDINARY_FOLDER || "royal-coffee";
-    const toSign = `folder=${folder}&timestamp=${timestamp}${process.env.CLOUDINARY_API_SECRET}`;
+    const toSign = `folder=${folder}&timestamp=${timestamp}${process.env.CLOUDINARY_API_SECRET ?? ""}`;
     const signature = crypto.createHash("sha1").update(toSign).digest("hex");
     const form = new FormData();
     form.append("file", new Blob([new Uint8Array(buffer)], { type: file.type }), "upload");
-    form.append("api_key", process.env.CLOUDINARY_API_KEY as string);
+    form.append("api_key", process.env.CLOUDINARY_API_KEY ?? "");
     form.append("timestamp", String(timestamp));
     form.append("folder", folder);
     form.append("signature", signature);
-    const cloud = process.env.CLOUDINARY_CLOUD_NAME;
-    const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloud as string)}/image/upload`, {
+    const cloud = process.env.CLOUDINARY_CLOUD_NAME ?? "";
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloud)}/image/upload`, {
       method: "POST",
       body: form,
     });

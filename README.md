@@ -95,7 +95,7 @@ npm start
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Super Admin (مدیر ارشد) | `admin@royalcoffee.ir` | `Royal@12345` |
+| Super Admin (مدیر ارشد) | `admin` (or `admin@royalcoffee.ir`) | `admin123` |
 | Store Manager (مدیر فروشگاه) | `store@royalcoffee.ir` | `Royal@12345` |
 | Order Manager (مدیر سفارش‌ها) | `orders@royalcoffee.ir` | `Royal@12345` |
 | Reservation Manager (مدیر رزرو) | `reservations@royalcoffee.ir` | `Royal@12345` |

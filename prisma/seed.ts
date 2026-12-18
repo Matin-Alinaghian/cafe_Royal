@@ -4,7 +4,7 @@ import { DEFAULT_SETTINGS } from "../lib/cms";
 import { PERMISSIONS, ROLE_DEFINITIONS } from "../lib/constants";
 
 const prisma = new PrismaClient();
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "Royal@12345";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin123";
 
 function dateOnly(offsetDays = 0): Date {
   const now = new Date();

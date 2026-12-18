@@ -85,6 +85,11 @@ export const loginSchema = z.object({
   password: z.string().min(1, "رمز عبور را وارد کنید.").max(100),
 });
 
+export const adminLoginSchema = z.object({
+  email: z.string().trim().min(2, "نام کاربری یا ایمیل را وارد کنید.").max(180).transform((v) => v.toLowerCase()),
+  password: z.string().min(1, "رمز عبور را وارد کنید.").max(100),
+});
+
 export const forgotPasswordSchema = z.object({ email: emailField });
 
 export const resetPasswordSchema = z.object({

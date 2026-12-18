@@ -9,6 +9,7 @@ import { Logo } from "@/components/logo";
 export function AdminLoginForm() {
   const router = useRouter();
   const [email, setEmail] = useState("");
+  // "email" field carries either a username (admin) or a full email.
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -50,10 +51,10 @@ export function AdminLoginForm() {
           <div className="lg:hidden mb-8"><Logo /></div>
           <span className="w-12 h-12 rounded-2xl bg-amber/12 border border-amber/25 text-amber grid place-items-center mb-5"><ShieldCheck className="w-6 h-6" /></span>
           <h2 className="text-2xl font-black">ورود به پنل مدیریت</h2>
-          <p className="text-sm text-muted leading-7 mt-2">ایمیل و رمز عبور حساب مدیریت خود را وارد کنید.</p>
+          <p className="text-sm text-muted leading-7 mt-2">نام کاربری و رمز عبور حساب مدیریت خود را وارد کنید.</p>
           {error && <div role="alert" className="mt-5 rounded-xl border border-red-400/25 bg-red-400/10 px-4 py-3 text-xs leading-6 text-red-200">{error}</div>}
           <form onSubmit={submit} className="mt-6 space-y-4">
-            <div><label htmlFor="adm-email" className="label">ایمیل مدیریت</label><input id="adm-email" type="email" required dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} className="input text-start" placeholder="admin@royalcoffee.ir" autoComplete="username" /></div>
+            <div><label htmlFor="adm-email" className="label">نام کاربری مدیریت</label><input id="adm-email" type="text" required dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} className="input text-start" placeholder="admin" autoComplete="username" autoCapitalize="none" spellCheck={false} /></div>
             <div>
               <label htmlFor="adm-pass" className="label">رمز عبور</label>
               <div className="relative">
@@ -65,8 +66,7 @@ export function AdminLoginForm() {
           </form>
           <div className="mt-6 rounded-2xl border border-line bg-white/[0.025] p-4 text-[11.5px] leading-6 text-muted">
             <p className="font-bold text-cream/80 mb-1">حساب‌های نمونه (فقط داده اولیه)</p>
-            <p>مدیر ارشد: <span dir="ltr" className="text-amber">admin@royalcoffee.ir</span> / <span dir="ltr" className="text-amber">Royal@12345</span></p>
-            <p>سایر نقش‌ها: store@ ، orders@ ، reservations@ ، content@royalcoffee.ir با همان رمز</p>
+            <p>مدیر ارشد: <span dir="ltr" className="text-amber">admin</span> / <span dir="ltr" className="text-amber">admin123</span></p>
           </div>
           <p className="text-center text-xs text-muted mt-6"><Link href="/" className="hover:text-amber transition">← بازگشت به سایت کافه رویال</Link></p>
         </div>

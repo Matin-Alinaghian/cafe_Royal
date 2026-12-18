@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.env
+.env*.local
+.local-db
+backups
+*.log
+dev.log
+install.log
+pg-local.log
+tsconfig.tsbuildinfo
+.cloud-attachments
+.freebuff

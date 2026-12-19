@@ -64,7 +64,7 @@ export function AdminShell({ admin, notificationCount, children }: { admin: Admi
   return (
     <div dir="rtl" className="min-h-screen bg-[radial-gradient(1000px_500px_at_100%_-10%,rgba(196,123,54,.10),transparent_60%)]">
       {open && <button aria-label="بستن منو" onClick={() => setOpen(false)} className="fixed inset-0 z-40 bg-black/60 lg:hidden" />}
-      <aside className={`fixed inset-y-0 right-0 z-50 w-[268px] border-l border-line bg-[#140b07]/95 backdrop-blur-xl flex flex-col transition-transform duration-300 lg:translate-x-0 ${open ? "translate-x-0" : "translate-x-full"}`}>
+      <aside className={`fixed inset-y-0 right-0 z-50 w-[268px] border-l border-line bg-[#140b07] flex flex-col transition-transform duration-300 lg:translate-x-0 ${open ? "translate-x-0" : "translate-x-full"}`}>
         <div className="h-[72px] px-5 flex items-center justify-between border-b border-line shrink-0">
           <Logo compact />
           <button onClick={() => setOpen(false)} className="lg:hidden text-muted hover:text-cream" aria-label="بستن"><X className="w-5 h-5" /></button>
@@ -101,7 +101,7 @@ export function AdminShell({ admin, notificationCount, children }: { admin: Admi
       </aside>
 
       <div className="lg:mr-[268px] min-h-screen flex flex-col">
-        <header className="sticky top-0 z-30 h-[64px] border-b border-line bg-[#100905]/85 backdrop-blur-xl flex items-center justify-between gap-3 px-4 md:px-7">
+        <header className="sticky top-0 z-30 h-[64px] border-b border-line bg-[#100905]/95 flex items-center justify-between gap-3 px-4 md:px-7">
           <div className="flex items-center gap-3 min-w-0">
             <button onClick={() => setOpen(true)} className="lg:hidden w-10 h-10 rounded-xl border border-line grid place-items-center text-cream/80" aria-label="باز کردن منو"><Menu className="w-5 h-5" /></button>
             <h1 className="text-[15px] font-extrabold truncate">{current?.label ?? "پنل مدیریت"}</h1>

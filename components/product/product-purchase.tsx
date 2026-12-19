@@ -164,13 +164,13 @@ export function ProductPurchase({ product, isFavorite = false }: { product: Purc
           <Image src={currentImage.url} alt={(fa ? currentImage.altFa : currentImage.altEn) || name} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-espresso/45 via-transparent to-transparent" />
           {off > 0 && <span className="absolute top-4 start-4 rounded-full bg-amber text-espresso px-3.5 py-1.5 text-xs font-black shadow-lg">{off.toLocaleString(fa ? "fa-IR" : "en-US")}٪ {t.home.off}</span>}
-          <button onClick={toggleFavorite} disabled={favBusy} aria-label={t.common.favorite} aria-pressed={fav} className={`absolute top-4 end-4 w-11 h-11 rounded-full grid place-items-center border backdrop-blur-md transition ${fav ? "bg-amber text-espresso border-amber" : "bg-black/40 text-cream border-white/15 hover:text-amber hover:border-amber"}`}>
+          <button onClick={toggleFavorite} disabled={favBusy} aria-label={t.common.favorite} aria-pressed={fav} className={`absolute top-4 end-4 w-11 h-11 rounded-full grid place-items-center border transition ${fav ? "bg-amber text-espresso border-amber" : "bg-black/60 text-cream border-white/15 hover:text-amber hover:border-amber"}`}>
             <Heart className="w-5 h-5" fill={fav ? "currentColor" : "none"} />
           </button>
           {images.length > 1 && (
             <>
-              <button onClick={() => setImageIndex((i) => (i - 1 + images.length) % images.length)} aria-label="Previous" className="absolute top-1/2 -translate-y-1/2 start-4 w-10 h-10 rounded-full bg-black/45 backdrop-blur border border-white/15 grid place-items-center hover:bg-amber hover:text-espresso transition"><ChevronLeft className="w-5 h-5" /></button>
-              <button onClick={() => setImageIndex((i) => (i + 1) % images.length)} aria-label="Next" className="absolute top-1/2 -translate-y-1/2 end-4 w-10 h-10 rounded-full bg-black/45 backdrop-blur border border-white/15 grid place-items-center hover:bg-amber hover:text-espresso transition"><ChevronRight className="w-5 h-5" /></button>
+              <button onClick={() => setImageIndex((i) => (i - 1 + images.length) % images.length)} aria-label="Previous" className="absolute top-1/2 -translate-y-1/2 start-4 w-10 h-10 rounded-full bg-black/60 border border-white/15 grid place-items-center hover:bg-amber hover:text-espresso transition"><ChevronLeft className="w-5 h-5" /></button>
+              <button onClick={() => setImageIndex((i) => (i + 1) % images.length)} aria-label="Next" className="absolute top-1/2 -translate-y-1/2 end-4 w-10 h-10 rounded-full bg-black/60 border border-white/15 grid place-items-center hover:bg-amber hover:text-espresso transition"><ChevronRight className="w-5 h-5" /></button>
             </>
           )}
         </div>

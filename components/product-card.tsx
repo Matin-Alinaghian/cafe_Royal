@@ -124,13 +124,13 @@ export function ProductCard({
           onClick={toggleFavorite}
           aria-label={t.common.favorite}
           aria-pressed={fav}
-          className={`absolute top-3.5 ${locale === "fa" ? "left-3.5" : "right-3.5"} w-9 h-9 rounded-full grid place-items-center border backdrop-blur-md transition ${fav ? "bg-amber text-espresso border-amber" : "bg-black/35 text-cream/85 border-white/15 hover:border-amber hover:text-amber"}`}
+          className={`absolute top-3.5 ${locale === "fa" ? "left-3.5" : "right-3.5"} w-9 h-9 rounded-full grid place-items-center border transition ${fav ? "bg-amber text-espresso border-amber" : "bg-black/55 text-cream/85 border-white/15 hover:border-amber hover:text-amber"}`}
         >
           <Heart className="w-4 h-4" fill={fav ? "currentColor" : "none"} />
         </button>
         <div className="absolute top-3.5 start-3.5 flex flex-col gap-1.5">
           {off > 0 && <span className="rounded-full bg-amber text-espresso text-[11px] font-extrabold px-2.5 py-1 shadow-lg">{off.toLocaleString(locale === "fa" ? "fa-IR" : "en-US")}٪ {t.home.off}</span>}
-          {product.isFeatured && off === 0 && <span className="rounded-full bg-espresso/80 border border-amber/30 text-amber text-[10px] font-bold px-2.5 py-1 backdrop-blur">Royal Pick</span>}
+          {product.isFeatured && off === 0 && <span className="rounded-full bg-espresso/90 border border-amber/30 text-amber text-[10px] font-bold px-2.5 py-1">Royal Pick</span>}
         </div>
         {soldOut && (
           <div className="absolute inset-0 bg-black/55 grid place-items-center">

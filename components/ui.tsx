@@ -1,30 +1,24 @@
-"use client";
+import type { CSSProperties, ReactNode } from "react";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
-
+/**
+ * Lightweight entrance animation: pure CSS keyframes on the compositor (opacity + transform).
+ * No JS observers and no scroll listeners, so long pages stay smooth while scrolling.
+ */
 export function Reveal({
   children,
   delay = 0,
   className,
-  y = 24,
+  y = 20,
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
   y?: number;
 }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
+  const style = { "--reveal-delay": `${delay}s`, "--reveal-y": `${y}px` } as CSSProperties;
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-70px" }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div className={className ? `reveal ${className}` : "reveal"} style={style}>
       {children}
-    </motion.div>
+    </div>
   );
 }

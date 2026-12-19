@@ -77,7 +77,7 @@ export default async function HomePage() {
         <div className="container-x relative pt-32 pb-28 lg:pt-36 lg:pb-32">
           <div className="max-w-[680px]">
             <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-amber/25 bg-espresso/45 backdrop-blur px-4 py-2 text-[12px] font-semibold text-amber">
+              <span className="inline-flex items-center gap-2 rounded-full border border-amber/25 bg-espresso/80 px-4 py-2 text-[12px] font-semibold text-amber">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber shadow-[0_0_10px_2px_rgba(233,161,90,.6)]" />
                 {fa ? h.heroEyebrowFa : h.heroEyebrowEn}
               </span>

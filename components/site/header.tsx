@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
 import { Languages, Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/site/theme-toggle";
@@ -19,10 +18,20 @@ export function Header({ navItems, user }: { navItems: HeaderNavItem[]; user: { 
   const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 24);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
@@ -39,14 +48,14 @@ export function Header({ navItems, user }: { navItems: HeaderNavItem[]; user: { 
     <header
       className={`fixed top-0 inset-x-0 z-50 no-print transition-all duration-300 ${
         scrolled || mobileOpen
-          ? "bg-tone3/88 backdrop-blur-xl border-b border-line shadow-[0_18px_50px_-24px_rgba(0,0,0,.85)]"
+          ? "bg-tone3/95 border-b border-line shadow-[0_18px_50px_-24px_rgba(0,0,0,.85)]"
           : "bg-gradient-to-b from-deep/85 via-deep/35 to-transparent border-b border-transparent"
       }`}
     >
       <div className="container-x flex h-[76px] items-center justify-between gap-2 sm:gap-4">
         <Logo locale={locale} />
 
-        <nav className="hidden lg:flex items-center gap-1 rounded-full border border-amber/10 bg-black/15 px-1.5 py-1.5 backdrop-blur-md" aria-label={locale === "fa" ? "منوی اصلی" : "Main navigation"}>
+        <nav className="hidden lg:flex items-center gap-1 rounded-full border border-amber/10 bg-black/25 px-1.5 py-1.5" aria-label={locale === "fa" ? "منوی اصلی" : "Main navigation"}>
           {links.map((item) => (
             <Link
               key={item.id}
@@ -121,16 +130,9 @@ export function Header({ navItems, user }: { navItems: HeaderNavItem[]; user: { 
         </div>
       </div>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="lg:hidden overflow-hidden border-t border-line bg-tone3/97"
-          >
-            <div className="container-x py-5 flex flex-col gap-1">
+      {mobileOpen && (
+        <div className="lg:hidden overflow-hidden border-t border-line bg-tone3 menu-drop">
+          <div className="container-x py-5 flex flex-col gap-1">
               {links.map((item) => (
                 <Link
                   key={item.id}
@@ -154,10 +156,9 @@ export function Header({ navItems, user }: { navItems: HeaderNavItem[]; user: { 
                   {t.nav.track}
                 </Link>
               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

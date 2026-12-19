@@ -38,7 +38,7 @@ export function Footer({
   const contact = settings.contact;
   return (
     <footer className="relative mt-10 border-t border-line bg-deep overflow-hidden no-print">
-      <div className="absolute -top-28 start-1/4 w-96 h-56 rounded-full bg-caramel/10 blur-[100px] pointer-events-none" />
+      <div className="absolute -top-28 start-1/4 w-96 h-56 rounded-full bg-[radial-gradient(closest-side,rgba(203,150,102,0.14),transparent)] pointer-events-none" />
       <div className="container-x relative py-14">
         <div className="grid gap-10 lg:grid-cols-[1.35fr_.8fr_.9fr_1.25fr]">
           <div>

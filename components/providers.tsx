@@ -2,7 +2,6 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Info, X, XCircle } from "lucide-react";
 import type { Dictionary, Locale } from "@/lib/i18n-core";
 
@@ -100,17 +99,12 @@ function CartDrawer() {
   }, [cartOpen, setCartOpen]);
 
   return (
-    <AnimatePresence>
-      {cartOpen && (
-        <motion.div className="fixed inset-0 z-[90] no-print" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <button aria-label={t.common.close} className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setCartOpen(false)} />
-          <motion.aside
-            initial={{ x: dir === "rtl" ? "-100%" : "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: dir === "rtl" ? "-100%" : "100%" }}
-            transition={{ type: "tween", duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className={`absolute top-0 bottom-0 ${sideClass} w-full max-w-[430px] bg-tone2 border-x border-line shadow-2xl flex flex-col`}
-            role="dialog"
+    cartOpen ? (
+      <div className="fixed inset-0 z-[90] no-print cart-fade">
+        <button aria-label={t.common.close} className="absolute inset-0 bg-black/75" onClick={() => setCartOpen(false)} />
+        <aside
+          className={`absolute top-0 bottom-0 ${sideClass} w-full max-w-[430px] bg-tone2 border-x border-line shadow-2xl flex flex-col ${dir === "rtl" ? "cart-slide-rtl" : "cart-slide-ltr"}`}
+          role="dialog"
             aria-modal="true"
             aria-label={t.cart.title}
           >
@@ -205,10 +199,9 @@ function CartDrawer() {
                 </div>
               </>
             )}
-          </motion.aside>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </aside>
+      </div>
+    ) : null
   );
 }
 
@@ -325,22 +318,14 @@ export function Providers({ children, locale, dict, dir }: { children: ReactNode
           {children}
           <CartDrawer />
           <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[120] flex flex-col gap-2 w-[min(92vw,420px)] no-print" aria-live="polite">
-            <AnimatePresence>
-              {toasts.map((item) => (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: 16, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 8, scale: 0.97 }}
-                  className="flex items-center gap-3 rounded-2xl border border-line bg-card/95 px-4 py-3 shadow-2xl backdrop-blur-xl text-sm"
-                >
-                  {item.kind === "success" && <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />}
-                  {item.kind === "error" && <XCircle className="w-5 h-5 text-red-400 shrink-0" />}
-                  {item.kind === "info" && <Info className="w-5 h-5 text-amber shrink-0" />}
-                  <span className="leading-6">{item.message}</span>
-                </motion.div>
-              ))}
-            </AnimatePresence>
+            {toasts.map((item) => (
+              <div key={item.id} className="toast-in flex items-center gap-3 rounded-2xl border border-line bg-[#1b110b] px-4 py-3 shadow-2xl text-sm">
+                {item.kind === "success" && <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />}
+                {item.kind === "error" && <XCircle className="w-5 h-5 text-red-400 shrink-0" />}
+                {item.kind === "info" && <Info className="w-5 h-5 text-amber shrink-0" />}
+                <span className="leading-6">{item.message}</span>
+              </div>
+            ))}
           </div>
         </CartContext.Provider>
       </ToastContext.Provider>

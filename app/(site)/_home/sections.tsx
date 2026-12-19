@@ -43,7 +43,7 @@ export function AboutSection({ settings, t, locale }: { settings: SiteSettings; 
               </p>
             </div>
           </div>
-          <div className="absolute top-6 end-6 rounded-full bg-espresso/70 border border-amber/30 backdrop-blur px-4 py-2 text-xs font-bold text-amber">
+          <div className="absolute top-6 end-6 rounded-full bg-espresso/90 border border-amber/30 px-4 py-2 text-xs font-bold text-amber">
             {fa ? "از ۱۳۹۲ در کنار شما" : "Serving since 2013"}
           </div>
         </Reveal>
@@ -118,7 +118,7 @@ export function TestimonialsSection({ reviews, locale, t, settings }: { reviews:
   const h = settings.home;
   return (
     <section className="section-pad relative overflow-hidden">
-      <div className="absolute top-1/3 -start-40 w-[420px] h-[420px] rounded-full bg-coffee/25 blur-[110px] pointer-events-none" />
+      <div className="absolute top-1/3 -start-40 w-[420px] h-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(89,53,31,0.3),transparent)] pointer-events-none" />
       <div className="container-x relative">
         <Reveal>
           <SectionHeading eyebrow={fa ? "نظر مهمانان" : "Guest voices"} title={fa ? h.testimonialsTitleFa : h.testimonialsTitleEn} />
@@ -183,7 +183,7 @@ export function GallerySection({ gallery, locale, t, settings, instagramUrl }: {
                 <div className="absolute inset-x-0 bottom-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform">
                   <p className="text-[12px] font-bold text-cream line-clamp-1">{fa ? g.captionFa : g.captionEn}</p>
                 </div>
-                <span className="absolute top-3 end-3 w-8 h-8 rounded-full bg-black/40 backdrop-blur border border-white/15 grid place-items-center text-cream opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="absolute top-3 end-3 w-8 h-8 rounded-full bg-black/55 border border-white/15 grid place-items-center text-cream opacity-0 group-hover:opacity-100 transition-opacity">
                   <Instagram className="w-4 h-4" />
                 </span>
               </a>
@@ -204,7 +204,7 @@ export function HomeBottomStrip({ settings, t, locale }: { settings: SiteSetting
       <div className="container-x grid lg:grid-cols-3 gap-4">
         <Reveal>
           <div className="h-full rounded-[26px] border border-line bg-gradient-to-br from-card/90 to-espresso/90 p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
-            <div className="absolute -bottom-10 -start-10 w-36 h-36 rounded-full bg-amber/10 blur-2xl" />
+            <div className="absolute -bottom-10 -start-10 w-36 h-36 rounded-full bg-[radial-gradient(closest-side,rgba(245,166,35,0.14),transparent)]" />
             <div className="relative">
               <span className="eyebrow mb-2">{fa ? "کافه رویال" : "Royal Coffee"}</span>
               <h3 className="text-xl font-extrabold leading-9">{fa ? h.ctaTitleFa : h.ctaTitleEn}</h3>

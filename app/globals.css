@@ -113,7 +113,7 @@ body {
   color: var(--cream);
   font-family: "Vazirmatn", ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 [dir="ltr"] body {
   font-family: "Vazirmatn", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
@@ -175,16 +175,86 @@ img {
   }
 }
 .glass {
-  background: linear-gradient(150deg, rgba(var(--glass-1), 0.82), rgba(var(--glass-2), 0.72));
+  background: linear-gradient(150deg, rgba(var(--glass-1), 0.94), rgba(var(--glass-2), 0.9));
   border: 1px solid var(--line);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 .glass-soft {
-  background: rgba(var(--glass-3), 0.6);
+  background: rgba(var(--glass-3), 0.78);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+}
+/* Lightweight scroll-reveal: pure CSS, no JS observers, compositor-only transform/opacity. */
+.reveal {
+  animation: reveal-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--reveal-delay, 0s);
+}
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-y, 20px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.cart-fade {
+  animation: fade-in 0.2s ease-out both;
+}
+.cart-slide-rtl {
+  animation: cart-slide-rtl 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cart-slide-ltr {
+  animation: cart-slide-ltr 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.toast-in {
+  animation: toast-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes cart-slide-rtl {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes cart-slide-ltr {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.menu-drop {
+  animation: menu-drop 0.22s ease-out both;
+}
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 .card-hover {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
@@ -359,148 +429,22 @@ img {
   background: linear-gradient(180deg, rgba(var(--hero-rgb), 0.55) 0%, rgba(var(--hero-rgb), 0.75) 100%);
 }
 
-/* Animated coffee beans drifting in the site background */
-.coffee-beans-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  contain: strict;
-}
-.coffee-bean {
-  position: absolute;
-  width: 26px;
-  height: 34px;
-  border-radius: 50% 40% 50% 40%;
-  background: radial-gradient(circle at 35% 30%, #8b5a3c, #3a1f12 70%);
-  box-shadow: inset -3px -4px 6px rgba(0,0,0,0.45), 0 2px 4px rgba(0,0,0,0.35);
-  opacity: 0.35;
-  will-change: transform;
-  animation: bean-drift 22s linear infinite;
-}
-.coffee-bean::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 2px;
-  height: 60%;
-  background: rgba(0,0,0,0.35);
-  border-radius: 2px;
-  transform: translate(-50%, -50%) rotate(20deg);
-}
-.coffee-bean-1  { left: 8%;  top: -10%; animation-delay: 0s;   animation-duration: 26s; transform: scale(0.9); }
-.coffee-bean-2  { left: 18%; top: -20%; animation-delay: 3s;   animation-duration: 24s; transform: scale(1.1); }
-.coffee-bean-3  { left: 30%; top: -15%; animation-delay: 6s;   animation-duration: 28s; transform: scale(0.8); }
-.coffee-bean-4  { left: 42%; top: -25%; animation-delay: 1s;   animation-duration: 23s; transform: scale(1.0); }
-.coffee-bean-5  { left: 55%; top: -12%; animation-delay: 8s;   animation-duration: 27s; transform: scale(0.85); }
-.coffee-bean-6  { left: 67%; top: -18%; animation-delay: 4s;   animation-duration: 25s; transform: scale(1.15); }
-.coffee-bean-7  { left: 78%; top: -22%; animation-delay: 10s;  animation-duration: 29s; transform: scale(0.9); }
-.coffee-bean-8  { left: 88%; top: -14%; animation-delay: 2s;   animation-duration: 22s; transform: scale(1.0); }
-.coffee-bean-9  { left: 12%; top: -30%; animation-delay: 12s;  animation-duration: 30s; transform: scale(0.75); }
-.coffee-bean-10 { left: 25%; top: -28%; animation-delay: 15s;  animation-duration: 26s; transform: scale(1.05); }
-.coffee-bean-11 { left: 50%; top: -32%; animation-delay: 18s;  animation-duration: 24s; transform: scale(0.95); }
-.coffee-bean-12 { left: 72%; top: -26%; animation-delay: 7s;   animation-duration: 27s; transform: scale(0.8); }
-.coffee-bean-13 { left: 85%; top: -35%; animation-delay: 14s;  animation-duration: 28s; transform: scale(1.1); }
-.coffee-bean-14 { left: 95%; top: -20%; animation-delay: 20s;  animation-duration: 23s; transform: scale(0.9); }
-@keyframes bean-drift {
-  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
-  8%   { opacity: 0.35; }
-  92%  { opacity: 0.35; }
-  100% { transform: translateY(130vh) rotate(360deg); opacity: 0; }
-}
-
-/* Ambient coffee steam in the site background */
+/* Static warm steam glow in the site background.
+   Painted once as gradients: no blur filters, no running animations, so scrolling stays on the compositor. */
 .smoke-bg {
   position: fixed;
   inset: 0;
   z-index: 1;
-  overflow: hidden;
   pointer-events: none;
   contain: strict;
+  background:
+    radial-gradient(34% 42% at 12% 96%, rgba(var(--steam-rgb), 0.16), transparent 72%),
+    radial-gradient(30% 38% at 42% 102%, rgba(var(--steam-warm-rgb), 0.12), transparent 72%),
+    radial-gradient(36% 44% at 74% 98%, rgba(var(--steam-rgb), 0.13), transparent 72%),
+    radial-gradient(28% 36% at 94% 100%, rgba(var(--steam-warm-rgb), 0.11), transparent 72%);
 }
 .smoke-wisp {
-  position: absolute;
-  bottom: -26vh;
-  left: var(--x, 50%);
-  width: var(--w, 280px);
-  height: var(--h, 680px);
-  margin-left: calc(var(--w, 280px) / -2);
-  border-radius: 999px;
-  background:
-    radial-gradient(42% 34% at 50% 62%, rgba(var(--steam-rgb), 0.5), transparent 72%),
-    radial-gradient(34% 28% at 40% 38%, rgba(var(--steam-warm-rgb), 0.3), transparent 70%),
-    radial-gradient(38% 32% at 60% 82%, rgba(var(--steam-rgb), 0.34), transparent 74%);
-  filter: blur(var(--blur, 36px));
-  opacity: 0;
-  transform-origin: 50% 100%;
-  will-change: transform, opacity;
-  animation: smoke-rise var(--dur, 38s) cubic-bezier(0.42, 0, 0.58, 1) var(--delay, 0s) infinite;
-}
-.smoke-wisp::before {
-  content: "";
-  position: absolute;
-  inset: 16% 24% 10% 14%;
-  border-radius: 999px;
-  background: radial-gradient(50% 46% at 45% 50%, rgba(var(--steam-rgb), 0.34), transparent 72%);
-  filter: blur(22px);
-}
-.smoke-wisp::after {
-  content: "";
-  position: absolute;
-  inset: 6% 10% 22% 30%;
-  border-radius: 999px;
-  background: radial-gradient(50% 42% at 60% 55%, rgba(var(--steam-warm-rgb), 0.2), transparent 74%);
-  filter: blur(28px);
-}
-
-/* Each wisp gets its own column, speed, size and drift so the steam never looks duplicated. */
-.smoke-wisp-1 { --x: 9%;  --w: 300px; --h: 720px; --dur: 44s; --delay: -9s;  --o: 0.72; --s0: 0.58; --drift: 70px;  --blur: 32px; }
-.smoke-wisp-2 { --x: 27%; --w: 220px; --h: 620px; --dur: 36s; --delay: -24s; --o: 0.58; --s0: 0.5;  --drift: -54px; --blur: 28px; }
-.smoke-wisp-3 { --x: 49%; --w: 340px; --h: 760px; --dur: 52s; --delay: -33s; --o: 0.62; --s0: 0.62; --drift: 46px;  --blur: 36px; }
-.smoke-wisp-4 { --x: 69%; --w: 240px; --h: 640px; --dur: 40s; --delay: -16s; --o: 0.60; --s0: 0.52; --drift: -64px; --blur: 30px; }
-.smoke-wisp-5 { --x: 88%; --w: 310px; --h: 740px; --dur: 47s; --delay: -5s;  --o: 0.70; --s0: 0.6;  --drift: 58px;  --blur: 34px; }
-.smoke-wisp-6 { --x: 38%; --w: 190px; --h: 560px; --dur: 33s; --delay: -27s; --o: 0.50; --s0: 0.46; --drift: 44px;  --blur: 26px; }
-
-@keyframes smoke-rise {
-  0% {
-    transform: translate3d(0, 14vh, 0) scale(var(--s0, 0.55)) rotate(-2deg);
-    opacity: 0;
-  }
-  14% {
-    opacity: calc(var(--o, 0.45) * 0.9);
-  }
-  38% {
-    transform: translate3d(calc(var(--drift, 50px) * 0.55), -30vh, 0) scale(calc(var(--s0, 0.55) * 1.16)) rotate(1deg);
-    opacity: var(--o, 0.45);
-  }
-  68% {
-    transform: translate3d(calc(var(--drift, 50px) * -0.4), -68vh, 0) scale(calc(var(--s0, 0.55) * 1.42)) rotate(2.5deg);
-    opacity: calc(var(--o, 0.45) * 0.62);
-  }
-  100% {
-    transform: translate3d(calc(var(--drift, 50px) * 0.3), -112vh, 0) scale(calc(var(--s0, 0.55) * 1.72)) rotate(4deg);
-    opacity: 0;
-  }
-}
-
-@media (max-width: 767px) {
-  .smoke-wisp-2,
-  .smoke-wisp-6 {
-    display: none;
-  }
-  .smoke-wisp {
-    filter: blur(30px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .smoke-wisp {
-    animation: none;
-    opacity: calc(var(--o, 0.45) * 0.5);
-    transform: translate3d(0, -34vh, 0) scale(var(--s0, 0.55));
-  }
+  display: none;
 }
 
 /* Admin light-on-dark tables */

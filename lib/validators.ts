@@ -390,7 +390,7 @@ export const navItemSchema = z.object({
 
 export const socialLinkSchema = z.object({
   platform: z.string().trim().min(1).max(30),
-  url: z.string().trim().url("آدرس شبکه اجتماعی باید با http یا https شروع شود.").max(300),
+  url: z.string().trim().max(300).refine((v) => /^(https?:\/\/|sms:|tel:|mailto:)/i.test(v), "آدرس شبکه اجتماعی باید با http یا https شروع شود."),
   isActive: z.boolean().default(true),
 });
 

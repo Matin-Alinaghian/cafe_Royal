@@ -25,7 +25,7 @@ const p = new PrismaClient();
     { platform: "instagram", url: "https://instagram.com/matiiin141312", sortOrder: 1 },
     { platform: "telegram", url: "https://t.me/Matin141312", sortOrder: 2 },
     { platform: "whatsapp", url: "https://wa.me/989140456877", sortOrder: 3 },
-    { platform: "twitter", url: "tel:+989140456877", sortOrder: 4 },
+    { platform: "github", url: "https://github.com/Matin-Alinaghian", sortOrder: 4 },
     { platform: "sms", url: "sms:+989140456877", sortOrder: 5 },
   ];
   for (const l of links) {

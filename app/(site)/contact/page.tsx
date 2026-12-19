@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, ExternalLink, Instagram, Mail, MapPin, MessageCircle, Phone, Send, Twitter } from "lucide-react";
+import { Clock, ExternalLink, Github, Instagram, Mail, MapPin, MessageCircle, MessageSquareText, Phone, Send } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
 import { getSiteSettings } from "@/lib/cms";
 import { getDictionary, getLocale } from "@/lib/i18n";
@@ -26,8 +26,15 @@ function SocialIcon({ platform }: { platform: string }) {
   if (p === "instagram") return <Instagram className="w-4 h-4" />;
   if (p === "telegram") return <Send className="w-4 h-4" />;
   if (p === "whatsapp") return <MessageCircle className="w-4 h-4" />;
-  if (p === "twitter" || p === "x") return <Twitter className="w-4 h-4" />;
+  if (p === "github") return <Github className="w-4 h-4" />;
+  if (p === "sms") return <MessageSquareText className="w-4 h-4" />;
   return <Send className="w-4 h-4" />;
+}
+
+const socialLabels: Record<string, string> = { instagram: "Instagram", telegram: "Telegram", whatsapp: "WhatsApp", github: "GitHub", sms: "SMS", x: "X", twitter: "Twitter" };
+
+function socialTarget(url: string) {
+  return url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
 }
 
 export default async function ContactPage() {
@@ -89,7 +96,7 @@ export default async function ContactPage() {
               <p className="text-xs text-muted mb-3">{t.contact.follow}</p>
               <div className="flex flex-wrap gap-2">
                 {socials.map((s) => (
-                  <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.platform} className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-2 text-[11.5px] text-cream/80 hover:text-espresso hover:bg-amber hover:border-amber transition"><SocialIcon platform={s.platform} /><span className="capitalize">{s.platform}</span></a>
+                  <a key={s.id} href={s.url} {...socialTarget(s.url)} aria-label={s.platform} className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-2 text-[11.5px] text-cream/80 hover:text-espresso hover:bg-amber hover:border-amber transition"><SocialIcon platform={s.platform} /><span>{socialLabels[s.platform.toLowerCase()] ?? s.platform}</span></a>
                 ))}
               </div>
             </div>

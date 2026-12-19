@@ -465,10 +465,11 @@ async function seedSettings() {
   if ((await prisma.socialLink.count()) === 0) {
     await prisma.socialLink.createMany({
       data: [
-        { platform: "instagram", url: "https://instagram.com/royalcoffee", sortOrder: 1, isActive: true },
-        { platform: "telegram", url: "https://t.me/royalcoffee", sortOrder: 2, isActive: true },
-        { platform: "whatsapp", url: "https://wa.me/989121345678", sortOrder: 3, isActive: true },
-        { platform: "twitter", url: "https://x.com/royalcoffee", sortOrder: 4, isActive: true },
+        { platform: "instagram", url: "https://instagram.com/matiiin141312", sortOrder: 1, isActive: true },
+        { platform: "telegram", url: "https://t.me/Matin141312", sortOrder: 2, isActive: true },
+        { platform: "whatsapp", url: "https://wa.me/989140456877", sortOrder: 3, isActive: true },
+        { platform: "github", url: "https://github.com/Matin-Alinaghian", sortOrder: 4, isActive: true },
+        { platform: "sms", url: "sms:+989140456877", sortOrder: 5, isActive: true },
       ],
     });
   }

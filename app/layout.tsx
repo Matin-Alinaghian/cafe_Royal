@@ -71,7 +71,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const cafeId = `${baseUrl}/#cafe`;
   const websiteId = `${baseUrl}/#website`;
   const images = Array.from(new Set([absoluteUrl(settings.seo.ogImage || "/images/hero-coffee.webp"), absoluteUrl("/images/interior.webp")]));
-  const sameAs = Array.from(new Set([...socialRows.map((s) => s.url), settings.contact.whatsapp ? `https://wa.me/${settings.contact.whatsapp.replace(/[^\d]/g, "")}` : ""].filter(Boolean)));
+  const sameAs = Array.from(new Set([...socialRows.map((s) => s.url).filter((u) => u.startsWith("http")), settings.contact.whatsapp ? `https://wa.me/${settings.contact.whatsapp.replace(/[^\d]/g, "")}` : ""].filter(Boolean)));
 
   const localBusiness = {
     "@type": "CafeOrCoffeeShop",

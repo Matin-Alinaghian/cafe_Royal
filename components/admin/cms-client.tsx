@@ -234,7 +234,7 @@ export function CmsClient({ settings, pages: pagesProp, banners: bannersProp, na
       {tab === "socials" && (
         <div className="space-y-5">
           <div className="rounded-2xl border border-line bg-white/[0.025] p-5 md:p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="font-extrabold text-sm">شبکه‌های اجتماعی</h3><p className="text-[11px] text-muted mt-1">پلتفرم‌های پشتیبانی‌شده: instagram ، telegram ، whatsapp ، twitter ، youtube ، linkedin</p></div><button type="button" onClick={() => setSocials([...socials, { platform: "instagram", url: "", isActive: true }])} className="btn-outline text-xs px-3 py-2"><Plus className="w-4 h-4" />افزودن شبکه</button></div>
+            <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="font-extrabold text-sm">شبکه‌های اجتماعی</h3><p className="text-[11px] text-muted mt-1">پلتفرم‌های پشتیبانی‌شده: instagram ، telegram ، whatsapp ، github ، sms ، youtube ، linkedin</p></div><button type="button" onClick={() => setSocials([...socials, { platform: "instagram", url: "", isActive: true }])} className="btn-outline text-xs px-3 py-2"><Plus className="w-4 h-4" />افزودن شبکه</button></div>
             {socials.length === 0 && <p className="text-xs text-muted">شبکه اجتماعی ثبت نشده است.</p>}
             {socials.map((sc, i) => (
               <div key={i} className="rounded-xl border border-line bg-black/20 p-3.5 grid grid-cols-1 sm:grid-cols-[170px_1fr_auto_auto] gap-3 items-end">

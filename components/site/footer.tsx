@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, Instagram, Mail, MapPin, MessageCircle, Phone, Send, ShieldCheck, Twitter } from "lucide-react";
+import { Clock, Github, Instagram, Mail, MapPin, MessageCircle, MessageSquareText, Phone, Send, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { NewsletterForm } from "@/components/site/newsletter-form";
 import type { SiteSettings } from "@/lib/cms";
@@ -13,7 +13,8 @@ function SocialIcon({ platform }: { platform: string }) {
   if (p === "instagram") return <Instagram className="w-4 h-4" />;
   if (p === "telegram") return <Send className="w-4 h-4" />;
   if (p === "whatsapp") return <MessageCircle className="w-4 h-4" />;
-  if (p === "twitter" || p === "x") return <Twitter className="w-4 h-4" />;
+  if (p === "github") return <Github className="w-4 h-4" />;
+  if (p === "sms") return <MessageSquareText className="w-4 h-4" />;
   return <Send className="w-4 h-4" />;
 }
 
@@ -49,8 +50,8 @@ export function Footer({
                 <a
                   key={s.id}
                   href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={s.url.startsWith("http") ? "_blank" : undefined}
+                  rel={s.url.startsWith("http") ? "noopener noreferrer" : undefined}
                   aria-label={s.platform}
                   className="w-9 h-9 rounded-full border border-line grid place-items-center text-cream/75 hover:text-espresso hover:bg-amber hover:border-amber transition"
                 >

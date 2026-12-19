@@ -28,4 +28,4 @@ COPY --from=builder /app/tsconfig.json ./tsconfig.json
 RUN chown -R node:node /app
 USER node
 EXPOSE 8080
-CMD ["node", "scripts/start-production.mjs"]
+CMD ["node", "--max-old-space-size=84", "scripts/start-production.mjs"]

@@ -20,6 +20,25 @@ const pg = new EmbeddedPostgres({
   persistent: true,
   autoRehydrateSymlinks: true,
   initdbFlags: ["--encoding=UTF8", "--locale=C"],
+  // The free host gives the whole container 512 MB. Keep Postgres lean
+  // (default shared_buffers alone would take 128 MB) so the app has room.
+  postgresFlags: [
+    "-c", "shared_buffers=16MB",
+    "-c", "work_mem=1MB",
+    "-c", "maintenance_work_mem=16MB",
+    "-c", "effective_cache_size=64MB",
+    "-c", "max_connections=10",
+    "-c", "wal_buffers=1MB",
+    "-c", "min_wal_size=32MB",
+    "-c", "max_wal_size=96MB",
+    "-c", "jit=off",
+    "-c", "autovacuum=off",
+    "-c", "max_worker_processes=2",
+    "-c", "max_parallel_workers=0",
+    "-c", "synchronous_commit=off",
+    "-c", "fsync=off",
+    "-c", "full_page_writes=off",
+  ],
   onLog: (message) => console.log("[pg]", message),
   onError: (error) => console.error("[pg:error]", error instanceof Error ? error.message : error),
 });
@@ -33,7 +52,19 @@ try {
   // database already exists
 }
 
-const databaseUrl = process.env.DATABASE_URL || `postgresql://postgres:postgres@127.0.0.1:${pgPort}/${dbName}?schema=public`;
+function withPoolLimits(url) {
+  // A small Prisma pool keeps Postgres backend memory low.
+  try {
+    const parsed = new URL(url);
+    if (!parsed.searchParams.has("connection_limit")) parsed.searchParams.set("connection_limit", "5");
+    if (!parsed.searchParams.has("pool_timeout")) parsed.searchParams.set("pool_timeout", "20");
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
+const databaseUrl = withPoolLimits(process.env.DATABASE_URL || `postgresql://postgres:postgres@127.0.0.1:${pgPort}/${dbName}?schema=public`);
 const env = {
   ...process.env,
   DATABASE_URL: databaseUrl,
@@ -54,9 +85,15 @@ run("prisma migrate deploy", ["node_modules/prisma/build/index.js", "migrate", "
 run("prisma db seed", ["node_modules/tsx/dist/cli.mjs", "prisma/seed.ts"]);
 
 console.log(`[start] starting Next.js on 0.0.0.0:${port}`);
+// Cap the Next.js heap so the server triggers garbage collection early instead
+// of growing past the host memory limit (which restarts the app).
+const nextEnv = {
+  ...env,
+  NODE_OPTIONS: [process.env.NODE_OPTIONS, "--max-old-space-size=208"].filter(Boolean).join(" "),
+};
 const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "0.0.0.0", "-p", String(port)], {
   stdio: "inherit",
-  env,
+  env: nextEnv,
 });
 
 server.on("exit", (code) => {

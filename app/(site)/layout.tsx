@@ -3,6 +3,7 @@ import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { SmokeBackground } from "@/components/site/smoke-background";
 import { SiteBackdrop } from "@/components/site/site-backdrop";
+import { CoffeeBeansBackdrop } from "@/components/site/coffee-beans-backdrop";
 import { getCustomerSession } from "@/lib/auth";
 import { getSiteSettings } from "@/lib/cms";
 import { getDictionary, getLocale } from "@/lib/i18n";
@@ -28,6 +29,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <Providers locale={locale} dict={t} dir={dir}>
       <div className="relative flex min-h-screen flex-col">
         <SiteBackdrop />
+        <CoffeeBeansBackdrop />
         <SmokeBackground />
         <Header navItems={headerLinks} user={session ? { name: session.name } : null} />
         <main className="relative z-10 flex-1">{children}</main>
